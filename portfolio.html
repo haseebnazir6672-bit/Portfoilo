@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haseeb Ur Rehman | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --off-white: #F7F8FA;
+      --light: #EEF1F6;
+      --border: #DDE2EC;
+      --muted: #8A94A6;
+      --body: #3A3F4B;
+      --heading: #111827;
+      --accent: #2563EB;
+      --accent-light: #EFF6FF;
+      --accent-mid: #BFDBFE;
+      --green: #059669;
+      --green-light: #ECFDF5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--body);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      color: var(--accent);
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-socials { display: flex; gap: 0.75rem; align-items: center; }
+    .nav-social-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 12px; font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 5px;
+      text-decoration: none;
+      border: 1.5px solid var(--border);
+      color: var(--body);
+      transition: all 0.2s;
+    }
+    .nav-social-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      padding-top: 60px;
+      display: flex; align-items: center;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.4;
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--accent-light);
+      border: 1px solid var(--accent-mid);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag::before { content: '●'; font-size: 8px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: var(--heading);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--body);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--heading);
+      line-height: 1;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.25rem; }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .section-label::after {
+      content: '';
+      height: 1px;
+      width: 40px;
+      background: var(--accent-mid);
+      display: inline-block;
+    }
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--heading);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+    .section-desc { color: var(--muted); max-width: 520px; margin-bottom: 3rem; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--off-white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-text p { color: var(--body); margin-bottom: 1rem; line-height: 1.8; }
+    .about-info { display: flex; flex-direction: column; gap: 1rem; }
+    .info-row {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .info-icon {
+      width: 36px; height: 36px;
+      background: var(--accent-light);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+    .info-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .info-val { font-size: 14px; font-weight: 500; color: var(--heading); }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--white); }
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1px 1fr;
+      gap: 0 1.5rem;
+      padding-bottom: 2.5rem;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .tl-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 0.2rem;
+      text-align: right;
+    }
+    .tl-line {
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .tl-dot {
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 0.35rem;
+    }
+    .tl-bar {
+      width: 2px; background: var(--border);
+      flex: 1; margin-top: 6px;
+    }
+    .timeline-item:last-child .tl-bar { display: none; }
+    .tl-content {
+      padding-bottom: 0.5rem;
+    }
+    .tl-role { font-weight: 600; color: var(--heading); font-size: 15px; }
+    .tl-company {
+      font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem;
+    }
+    .tl-desc { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .tl-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 0.2rem 0.6rem;
+      background: var(--light);
+      color: var(--body);
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--off-white); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--accent-mid); transform: translateY(-2px); }
+    .skill-card-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .skill-card-title { font-weight: 600; color: var(--heading); font-size: 14px; margin-bottom: 0.75rem; }
+    .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .skill-list li {
+      font-size: 13px; color: var(--muted);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .skill-list li::before { content: '→'; color: var(--accent); font-size: 12px; }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--white); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent-mid); transform: translateY(-3px); }
+    .project-header {
+      padding: 1.5rem;
+      background: var(--accent-light);
+      border-bottom: 1px solid var(--accent-mid);
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .project-icon { font-size: 1.5rem; }
+    .project-name { font-weight: 600; color: var(--heading); font-size: 15px; }
+    .project-body { padding: 1.25rem 1.5rem; }
+    .project-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .project-links { display: flex; gap: 0.6rem; margin-top: 1rem; }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 12px; font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .project-link-gh { background: var(--heading); color: #fff; }
+    .project-link-gh:hover { background: #374151; }
+    .project-link-live { background: var(--accent); color: #fff; }
+    .project-link-live:hover { background: #1d4ed8; }
+    .project-featured .project-header { background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%); }
+    .project-featured { border-color: var(--accent-mid); grid-column: 1 / -1; }
+    .project-featured .project-body { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: end; }
+    @media (max-width: 600px) { .project-featured .project-body { grid-template-columns: 1fr; } }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--heading); color: #fff; }
+    #contact .section-label { color: var(--accent-mid); }
+    #contact .section-label::after { background: var(--accent-mid); opacity: 0.4; }
+    #contact h2 { color: #fff; }
+    #contact .section-desc { color: rgba(255,255,255,0.5); }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .contact-card {
+      padding: 1.25rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .contact-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.25); }
+    .contact-card-icon {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .contact-card-label { font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.06em; }
+    .contact-card-val { font-size: 14px; color: #fff; font-weight: 500; margin-top: 0.2rem; word-break: break-all; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--heading);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 80px 1px 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">haseeb.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-socials">
+    <a href="https://www.linkedin.com/in/haseeb-ur-rehman-1680302bb" target="_blank" class="nav-social-btn">in LinkedIn</a>
+    <a href="https://github.com/haseebnazir6672-bit" target="_blank" class="nav-social-btn">⌥ GitHub</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Available for Freelance & Opportunities</div>
+    <h1>Haseeb Ur<br /><em>Rehman</em></h1>
+    <p class="hero-sub">E-Commerce Specialist & WordPress Developer with a Computer Science background — building online stores, teaching tech, and solving problems with data.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">View My Work →</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years in E-Commerce</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">Years Teaching</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Platforms Managed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About Me</div>
+    <h2>Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a Computer Science student at KITAAS College, Lahore (BS 2022–2026), with hands-on experience spanning e-commerce operations, WordPress development, and computer science education.</p>
+        <p>From migrating inventory data using JSON to managing Shopify stores and Meta Ads campaigns — I combine technical skills with real business understanding to deliver results.</p>
+        <p>Alongside my tech career, I've spent two years teaching Computer Science to students from KG level up to Intermediate, helping simplify complex concepts through practical, student-centered methods.</p>
+      </div>
+      <div class="about-info">
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Location</div>
+            <div class="info-val">Lahore, Pakistan</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🎓</div>
+          <div>
+            <div class="info-label">Education</div>
+            <div class="info-val">BS Computer Science — KITAAS College</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🌐</div>
+          <div>
+            <div class="info-label">Languages</div>
+            <div class="info-val">English, Urdu, Punjabi, Saraiki</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-val">0349-0437412</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Experience</div>
+    <h2>Work History</h2>
+    <p class="section-desc">Roles across e-commerce operations, logistics leadership, teaching, and content creation.</p>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="tl-date">Jun – Jul 2024</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-bar"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Intern — E-Commerce & Data Migration</div>
+          <div class="tl-company">KOT Enterprises</div>
+          <div class="tl-desc">Executed high-accuracy transfer of inventory data from JSON structures into live store databases. Maintained digital product catalogs for real-time stock accuracy, and supported team operations and content documentation.</div>
+          <div class="tl-tags">
+            <span class="tag">JSON Migration</span>
+            <span class="tag">Inventory Management</span>
+            <span class="tag">Data Entry</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-date">~1 Year</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-bar"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Truck Dispatch Team Lead & Sales Executive</div>
+          <div class="tl-company">MA Enterprises</div>
+          <div class="tl-desc">Directed daily logistics operations and team coordination, ensuring high-efficiency service delivery. Managed professional client communications, handled sales processes, and analyzed customer behavior to improve engagement.</div>
+          <div class="tl-tags">
+            <span class="tag">Team Leadership</span>
+            <span class="tag">Logistics</span>
+            <span class="tag">Sales</span>
+            <span class="tag">Client Communication</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-date">2 Years</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-bar"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Shopify Store Instructor & Freelance E-Commerce Specialist</div>
+          <div class="tl-company">Freelance</div>
+          <div class="tl-desc">Trained beginners in Shopify store setup and management. Guided learners on product research, listings, and inventory. Worked on freelance projects providing technical support and store optimization for clients.</div>
+          <div class="tl-tags">
+            <span class="tag">Shopify</span>
+            <span class="tag">Training</span>
+            <span class="tag">Freelance</span>
+            <span class="tag">Store Optimization</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-date">1 Year</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-bar"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Online Computer Science Teacher</div>
+          <div class="tl-company">Online — School & College Students</div>
+          <div class="tl-desc">Conducted online classes teaching Computer Science, ICT, Programming Fundamentals, and MS Office. Prepared assignments, quizzes, and practice material. Maintained an engaging, interactive virtual learning environment.</div>
+          <div class="tl-tags">
+            <span class="tag">Teaching</span>
+            <span class="tag">CS / ICT</span>
+            <span class="tag">Online Classes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-date">1 Year</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-bar"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Home Tutor</div>
+          <div class="tl-company">Private — KG to Intermediate</div>
+          <div class="tl-desc">Provided one-to-one tutoring for students from KG to Intermediate level. Customized teaching methods per student learning needs and conducted regular assessments to track academic progress.</div>
+          <div class="tl-tags">
+            <span class="tag">Home Tuition</span>
+            <span class="tag">Personalized Learning</span>
+            <span class="tag">Multi-subject</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-date">Institute Level</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-bar"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Media President</div>
+          <div class="tl-company">KITAAS College</div>
+          <div class="tl-desc">Managed social media pages and led content planning for events and announcements. Directed visual strategies using Canva and video editing to maintain consistent brand identity.</div>
+          <div class="tl-tags">
+            <span class="tag">Social Media</span>
+            <span class="tag">Canva</span>
+            <span class="tag">Content Strategy</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Skills</div>
+    <h2>What I Bring</h2>
+    <p class="section-desc">A blend of technical, marketing, and teaching skills built through real-world experience.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-icon">🛒</div>
+        <div class="skill-card-title">E-Commerce Platforms</div>
+        <ul class="skill-list">
+          <li>Shopify Store Setup & Management</li>
+          <li>eBay Product Listings</li>
+          <li>Instagram & Facebook Shops</li>
+          <li>WordPress & WooCommerce</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">💻</div>
+        <div class="skill-card-title">Web Development</div>
+        <ul class="skill-list">
+          <li>WordPress Development</li>
+          <li>Theme Customization</li>
+          <li>E-Commerce Plugin Management</li>
+          <li>Basic Web Development</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">📊</div>
+        <div class="skill-card-title">Data & Inventory</div>
+        <ul class="skill-list">
+          <li>Advanced MS Excel</li>
+          <li>JSON Data Migration</li>
+          <li>Inventory Tracking & Cataloging</li>
+          <li>Database Concepts</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">📣</div>
+        <div class="skill-card-title">Digital Marketing</div>
+        <ul class="skill-list">
+          <li>Meta Ads Manager</li>
+          <li>SEO-Optimized Product Listings</li>
+          <li>Canva Visual Branding</li>
+          <li>Social Media Management</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🤖</div>
+        <div class="skill-card-title">AI & Productivity</div>
+        <ul class="skill-list">
+          <li>ChatGPT & AI Content Tools</li>
+          <li>AI-Assisted Productivity</li>
+          <li>Rapid Content Generation</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🎓</div>
+        <div class="skill-card-title">Teaching & Communication</div>
+        <ul class="skill-list">
+          <li>Online & Home Tutoring</li>
+          <li>CS, ICT & Programming</li>
+          <li>Exam Prep & Material Design</li>
+          <li>Student-Centered Methodologies</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Projects</div>
+    <h2>Featured Work</h2>
+    <p class="section-desc">Key projects spanning e-commerce, training, and content.</p>
+    <div class="projects-grid">
+
+      <!-- FYP — Featured -->
+      <div class="project-card project-featured">
+        <div class="project-header">
+          <div class="project-icon">📖</div>
+          <div>
+            <div class="project-name">Book Base — FYP</div>
+            <div style="font-size:12px;color:var(--accent);font-weight:500;margin-top:2px;">Final Year Project · MERN Stack</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div>
+            <p class="project-desc">A modern E-Library Management System designed to simplify library operations and promote academic collaboration. Features dedicated dashboards for Admin, Librarian, and Students to manage books, issue/return records, fines, and reports. Includes an integrated <strong>Knowledge Hub</strong> where students and teachers can share projects, research papers, notes, and educational content — creating a complete digital academic ecosystem for colleges and universities.</p>
+            <div class="project-tech">
+              <span class="tag">MongoDB</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">MERN Stack</span>
+              <span class="tag">Library Management</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/haseebnazir6672-bit/Book-Base" target="_blank" class="project-link project-link-gh">⌥ GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shopify Store -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🛍️</div>
+          <div class="project-name">ArtMirror — Shopify Store</div>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">Built and managed a live Shopify e-commerce store — handling product listings, inventory, store design, and optimization for sales performance.</p>
+          <div class="project-tech">
+            <span class="tag">Shopify</span>
+            <span class="tag">E-Commerce</span>
+            <span class="tag">Store Management</span>
+          </div>
+          <div class="project-links">
+            <a href="https://artmirror-store.myshopify.com/" target="_blank" class="project-link project-link-live">↗ Visit Store</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🗄️</div>
+          <div class="project-name">Inventory JSON Migration</div>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">Executed a high-accuracy migration of large-scale inventory data from JSON structures into live e-commerce store databases at KOT Enterprises, ensuring zero data loss and real-time catalog accuracy.</p>
+          <div class="project-tech">
+            <span class="tag">JSON</span>
+            <span class="tag">Data Migration</span>
+            <span class="tag">Inventory Systems</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">📚</div>
+          <div class="project-name">Online CS Teaching Platform</div>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">Built and ran a structured online computer science tutoring setup, producing custom assignments, quizzes, and practice materials for school and college students.</p>
+          <div class="project-tech">
+            <span class="tag">Online Teaching</span>
+            <span class="tag">CS / ICT</span>
+            <span class="tag">Curriculum Design</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">📱</div>
+          <div class="project-name">College Social Media & Branding</div>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">As Media President at KITAAS College, led all digital content and branding — managing social pages, designing visuals in Canva, producing event coverage, and maintaining consistent brand identity.</p>
+          <div class="project-tech">
+            <span class="tag">Canva</span>
+            <span class="tag">Social Media</span>
+            <span class="tag">Branding</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Contact</div>
+    <h2>Let's Work Together</h2>
+    <p class="section-desc">Open to freelance projects, e-commerce consulting, tutoring, and full-time opportunities.</p>
+    <div class="contact-grid">
+      <a href="mailto:haseebnazir6672@gmail.com" class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <div>
+          <div class="contact-card-label">Email</div>
+          <div class="contact-card-val">haseebnazir6672@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:+923490437412" class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <div>
+          <div class="contact-card-label">Phone</div>
+          <div class="contact-card-val">0349-0437412</div>
+        </div>
+      </a>
+      <div class="contact-card">
+        <div class="contact-card-icon">📍</div>
+        <div>
+          <div class="contact-card-label">Location</div>
+          <div class="contact-card-val">Lahore, Pakistan</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">🌐</div>
+        <div>
+          <div class="contact-card-label">Languages</div>
+          <div class="contact-card-val">English · Urdu · Punjabi · Saraiki</div>
+        </div>
+      </div>
+      <a href="https://www.linkedin.com/in/haseeb-ur-rehman-1680302bb" target="_blank" class="contact-card">
+        <div class="contact-card-icon">💼</div>
+        <div>
+          <div class="contact-card-label">LinkedIn</div>
+          <div class="contact-card-val">haseeb-ur-rehman</div>
+        </div>
+      </a>
+      <a href="https://github.com/haseebnazir6672-bit" target="_blank" class="contact-card">
+        <div class="contact-card-icon">⌥</div>
+        <div>
+          <div class="contact-card-label">GitHub</div>
+          <div class="contact-card-val">haseebnazir6672-bit</div>
+        </div>
+      </a>
+      <a href="https://artmirror-store.myshopify.com/" target="_blank" class="contact-card">
+        <div class="contact-card-icon">🛍️</div>
+        <div>
+          <div class="contact-card-label">Shopify Store</div>
+          <div class="contact-card-val">artmirror-store.myshopify.com</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Haseeb Ur Rehman 
+</footer>
+
+</body>
+</html>
